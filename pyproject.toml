@@ -1,10 +1,10 @@
 [project]
 name = "llm-investigation"
 version = "0.1.0"
-description = "Add your description here"
+description = "Prueba de la nueva configuración de wvim"
 readme = "README.md"
 authors = [
-    { name = "Angelius6573", email = "3653286180101@ingenieria.usac.edu.gt" }
+  { name = "Angelius6573", email = "3653286180101@ingenieria.usac.edu.gt" },
 ]
 requires-python = ">=3.14"
 dependencies = []
