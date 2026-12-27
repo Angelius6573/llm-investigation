@@ -256,3 +256,63 @@ except:
 	
 print('Second', istr)       # Second 123
 ```
+
+# Funciones
+Las funciones en Python y en general, las funciones en programación sirven porque a los programadores nos da pereza escribir cinco líneas de código y tiempo después escribir esas mismas cinco líneas nuevamente, la idea de las funciones es la capacidad de reutilizar código, de crear una instancia una vez y poder llamarla en otro contexto y que aún así tenga el mismo tipo de comportamiento.
+Al momento de declarar una función, el programa almacena este código en memoria, para que en cada momento que es invocada nuevamente el programa "recuerda" el código y reproduce su contenido.
+Existen dos tipos generales de funciones, las `built-in functions` y las funciones que nosotros mismos definimos. Las `built-in functions` son funciones como `print()`, `input()`, `type()`, `float()`, `int()`, etc., son funciones que los desarrolladores de Python han diseñado y en cierta medida pueden ser consideradas nuevas palabras reservadas.
+
+## Crear nuestras propias funciones
+Para definir una función usamos la palabra reservada `def`, el nombre que le queramos poner, paréntesis y opcionalmente, uno o más parámetros dentro de los paréntesis, para invocarla simplemente debemos escribir el nombre de la función junto a dos paréntesis, si se definieron argumentos deben ser incorporados junto a la función. Dentro de la función debe haber un bloque de indentación. El código de la función esencialmente no se ejecuta hasta que se solicita con su invocación.
+
+### Definiciones y usos
+Una vez que la función a sido definida, puede ser invocada todas las veces que sea necesaria, esto se marca en el patrón de guardar y rehusar. 
+
+### Argumentos
+Un argumento es un valor que pasa a la función y sirve como un `input` que puede ser llamado dentro de la función.
+Usamos argumentos directamente para modificar el comportamiento de la función, dada la generalidad, se pueden ingresar diferentes tipos de argumentos para obtener diferentes resultados.
+Los argumentos van dentro de los paréntesis de la función.
+
+```python
+def greet(lang):
+  if lang == 'es':
+    print('Hola')
+  elif lang == 'fr':
+    print('Bonjour')
+  else:
+    print('Hello')
+
+greet('en')         # Hello
+greet('es')         # Hola
+greet('fr')         # Bonjour
+```
+
+## Return Values - Retorno de las funciones
+En este caso plantearemos funciones que devuelven un valor, para indicar esto se usa la palabra reservada `return`. Se considera que una función es `fruitful` si produce un resultado o retorna un valor, inmediatamente cuando la función llega al retorno finaliza su ejecución y devuelve el flujo al punto de su invocación original con el resultado de la función.
+```python
+def greet(lang):
+  if lang == 'es':
+    return "Hola"
+  elif lang == 'fr':
+    return "Bonjour"
+  else:
+    return "Hello"
+
+print(greet('en'), 'Bob')         # Hello Bob
+print(greet('es'), 'Alice')       # Hola Alice
+print(greet('fr'), 'Sam')         # Bonjour Sam
+```
+
+## Múltiples parámetros
+Se pueden definir funciones con más de un parámetro, esto solo implica poner más argumentos durante la invocación.
+```python
+def add_two(a, b):
+	added = a + b
+	return added
+	
+x = add_two(4, 3):
+print(x)                      # 7
+```
+
+## Cero retornos
+A una función con cero retornos, también conocida como `non-fruitful` se le asigna un tipo de retorno `Void` para indicar que la función no devuelve nada, hace su operación dentro de su ámbito y devuelve el flujo sin alterar la secuencia de pasos previa
