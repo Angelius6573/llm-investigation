@@ -1,13 +1,14 @@
 # Palabras reservadas
 En python, hay palabras que no se pueden usar, porque están contenidas en el propio lenguaje, estas palabras no pueden ser utilizadas para nombrar variables ni identificadores
-- False     - await       - else        - import        - pass
-- None      - break       - except      - in            - raise
-- True      - class       - finally     - is            - return
-- and       - continue    - for         - lambda        - try
-- as        - def         - from        - nonlocal      - while
-- assert    - del         - global      - not           - with
-- async     - elif        - if          - or            - yield
 
+| False  | await    | else   | import   | pass   |
+| ------ | -------- | ------ | -------- | ------ |
+| None   | break    | except | in       | raise  |
+| True   | class    | finaly | is       | return |
+| and    | continue | for    | lambda   | try    |
+| as     | def      | from   | nonlocal | while  |
+| assert | del      | global | not      | with   |
+| async  | elif     | if     | or       | yield  |
 # Constantes
 Ciertos valores son llamados "constantes" porque su valor no cambia con respecto al tiempo, pueden ser números, letras o cadenas de texto
 - Los números son lo que esperas
@@ -23,7 +24,7 @@ Una variable es un 'alias' o nombre alojado en memoria que los programadores usa
 
 Casos de variables:
 - Buenas variables: spam    eggs     spam23     _speed
-- Malas variables: 23spam   #sign    var.12
+- Malas variables: 23spam   \#sign    var.12
 - Diferentes entre si: spam     Spam     SPAM
 
 ## Asignación de variables
@@ -157,3 +158,101 @@ Usando las funciones `int()` o `float()` se puede convertir el `string` ingresad
 En Python, así como en la mayoría de lenguajes, existen los 'comentarios', estos son fragmentos de texto que el programa ignora al momento de la ejecución y sirve principalmente para proporcionar contexto con respecto a que se esta programando.
 
 En Python, se usan los `#` para los comentarios de una línea y un segmento de 6 comillas dobles para comentarios multilínea `""" {comentario de varias líneas} """`.
+
+# Bloques condicionales
+## if
+El `if` es una palabra reservada, la declaración `if` se conforma como un sistema de preguntas que analizan una serie de condiciones dadas, si se cumplen, procede a ejecutar el código que esta dentro de la declaración.
+```python
+x = 5
+if x < 10:
+	print('smaller')   # Este bloque se ejecuta porque x es menor que 10
+if x > 20:
+	print('bigger')    # Este bloque no se ejecuta porque x no es mayor que 20
+print('Fin')
+```
+## Operadores de comparación
+Nuevamente, debido a que Python es un lenguaje relativamente viejo, cuando se creo se tenían pocos símbolos de comparación, por lo que se usan los clásicos de comparación matemática pero extrapolados a la matemática discreta del álgebra de Bool, de esta disciplina nacen las expresiones booleanas, responden a preguntas de sí o no proporcionando control de flujo en el programa. Las expresiones booleanas usan operaciones de comparación que evalúan `True`/`False` o `Yes`/`No`.
+
+| Python | Significado       |
+| ------ | ----------------- |
+| <      | Menor que         |
+| <=     | Menor o igual que |
+| ==     | Igual que         |
+| >=     | Mayor o igual que |
+| >      | Mayor que         |
+| !=     | No igual que      |
+> Recuerda que '=' se usa para asignar
+
+## Las vías de trabajo
+Evidentemente, dentro de los bloques condicionales se pueden agregar diversas operaciones e incluso otros bloques de comparación.
+```python
+x = 5
+if x == 5:
+	print('Igual que cinco')
+if x > 4:
+	print('Mayor que cuatro')
+if x < 6:
+	print('Menor que seis')
+if x >= 5:
+	print('Mayor o igual que cinco')
+if x <= 5:
+	print('Menor o igual que cinco')
+if x == 5:
+	if x > 3:
+		if x < 6:
+			print('Tres ifs iterados')
+		print('Se pueden poner')
+		print('Múltiples operaciones')
+		print('Dentro del bloque')
+		print('Condicional')
+```
+Algo importante que hay que mencionar es la indentación, en Python, se requiere dejar cierta sangría para indicar al programa que bloque de código pertenece a cada `scope` (ámbito)
+
+## Decisión para 2 caminos
+En ocasiones vamos a requerir que nuestro programa utilice la lógica de los `if` para expresar si una condición es verdadera o falsa, esto se puede considerar como una secuencia de rutas o decisiones en las que, si ocurre A, no ocurre B.
+Para lograr esto, recurrimos al uso de la palabra reservada `else`, tiene exactamente el mismo comportamiento de indentación que el `if`, pero es su contra parte, por ejemplo:
+```python
+x = 4
+
+if x > 2:
+	print('Bigger')
+else:
+	print('Smaller')
+# En esta situación, 'x' se evalua por el if, se determina que es mayor e imprime Bigger y automáticamente salta a imprimir Done, no tiene que analizar su vía 'else', si x fuese 1, evaluaría el if y automáticamente saltaría al else sin necesidad de considerar otro if.
+print('Done')
+```
+
+## Decisión multi-caminos
+Cuando necesitamos analizar múltiples caminos y no queremos apilar múltiples `if` podemos usar la palabra reservada `elif`, es literalmente un camino secundario para el `if` original que se usa antes de llegar al `else`, este bloque condicional puede ser apilado generando múltiples caminos mutuamente excluyentes entre sí. Al ser mutuamente excluyentes implica que en cuanto el programa encuentre el primer caso coincidente desechará todos los posibles caminos siguientes, así que es responsabilidad del programador verificar que los casos van en una ruta secuencial.
+```python
+if x < 2:
+	print('small')
+elif x < 10:
+	print('medium')
+elif x < 20:
+	print('large')
+else:
+	print('extreme large')
+```
+
+## Estructura del Try / Except
+Como programadores debemos velar porque nuestro código "no explote", el código puede explotar por múltiples razones, un `int` en el espacio de un `float`, un dato faltante en una casilla obligatoria, los programadores han podido llegar a la conclusión de que se puede blindar al programa en ciertos errores predecibles, para eso, se usa el `try/except`, es una estructura que analiza el código original en el `try`, si funciona sin problemas se salta el `except`, pero sino, el `except` deberá tener la estructura necesaria para volver a solicitar la información requerida o relanzar el caso sin terminar la ejecución de forma abrupta.
+```python
+astr = 'Hello Bob'
+try:
+	istr = int(astr)
+except:
+	istr = -1
+	# En este caso falla el try porque no se puede convertir a int un string sin números
+	
+print('First', istr)        # First -1
+
+astr = '123'
+try:
+	istr = int(astr)
+	# En este caso el try si funciona porque el string original son solo caracteres de números que si pueden ser transformados en un entero
+except:
+	istr = -1
+	
+print('Second', istr)       # Second 123
+```
