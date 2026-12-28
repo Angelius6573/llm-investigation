@@ -316,3 +316,99 @@ print(x)                      # 7
 
 ## Cero retornos
 A una función con cero retornos, también conocida como `non-fruitful` se le asigna un tipo de retorno `Void` para indicar que la función no devuelve nada, hace su operación dentro de su ámbito y devuelve el flujo sin alterar la secuencia de pasos previa
+
+# Bucles e iteraciones
+## Bucle `while`
+El bucle más sencillo de entender en el caso de Python es el `while` traducido al español como "mientras", es una estructura de control que realiza iteraciones mientras una condición sea verdadera, esto en realidad puede ser peligroso, porque puede generar los llamados bucles infinitos, son segmentos de código que iteran múltiples veces porque no existe una condición de salida para los bucles `while`
+
+Ejemplo de código `while` saludable:
+```python
+n = 5
+while n > 0:
+	print(n)            # 5\n 4\n 3\n 2\n 1\n
+	n = n - 1
+print('Blastoff')       # Blastoff
+print(n)                # 0
+```
+Ejemplo de código `while` con bucle infinito
+```python
+n = 5
+while n > 0:
+	print('Lather')
+	print('Rinse')      # No tiene una condición de salida
+print('Dry off')
+```
+Ejemplo de código donde el `while` nunca se ejecuta
+```python
+n = 0
+while n > 0:            # Dado a que no es '>=', nunca se entra en el bucle
+	print('Lather')
+	print('Rinse')
+print('Dry off')
+```
+
+### ¿Cómo romper los bucles `while`?
+Para finalizar la ejecución de los bucles `while` en ciertas condiciones predefinidas, podemos utilizar la palabra reservada `break` que finaliza la iteración y mueve el flujo de trabajo al siguiente bloque de código.
+Dado el siguiente ejemplo, el bucle puede iterar indefinidamente gracias a la palabra reservada `True` que siempre es verdadero, hasta que el usuario ingrese 'done':
+```python
+while True:
+	line = input('> ')
+	if line == 'done':
+		break
+	else:
+		print(line)
+print('Done!')
+```
+
+### ¿Cómo reiniciar el bucle `while`?
+Si lo que queremos lograr es el efecto contrario y no queremos romper el ciclo, sino continuar la operación dentro del bucle, podemos usar la palabra reservada `continue`, esto le permite al código empezar desde la primera línea del segmento `while`, sin tener que romper el flujo de trabajo, un ejemplo de uso sería:
+```python
+while True:
+	line = raw_input('> ')
+	if line[0] == '#':
+		continue
+	if line == 'done':
+		break
+	else:
+		print(line)
+print('Done!')
+```
+> Si usuario escribe '# Ignora esto', al reconocer el '#' automáticamente cierra el flujo y regresa al punto de solicitud de información por el `raw_input` que es la primera línea del flujo de trabajo del `while`
+
+### Bucles indefinidos
+Los bucles indefinidos son llamados así porque continúan hasta que una condición lógica se vuelve falsa, en la mayoría de bucles es fácil identificar si tienen final, pero hay momentos en los que no.
+
+## Bucles definidos
+Comúnmente nos encontramos con una serie o lista de items o filas de un archivos, todos efectivamente con una marca finita de casos, por lo que, podemos escribir un bucle con Python para que corra en cada uno de los casos hasta el último usando el constructo y palabra reservada `for`, este bucle es llamado 'definido' porque tiene definido un número exacto de veces para ejecutar.
+Un bucle `for` simple:
+```python
+for i in [5, 4, 3, 2, 1]:
+	print(i)
+print('Blastoff')
+```
+En este caso, '`i`' actúa como una variable desechable que se actualiza con el valor de cada posición del arreglo asignado por la palabra reservada '`in`' que efectivamente actúa como un asignador uno a uno.
+
+Un bucle `for` no funciona únicamente con números, también funciona con `strings`:
+```python
+friends = ['Bob', 'Alice', 'Sam']
+for friend in friends:
+	print("Happy New Year", friend)
+print("Done!")
+```
+
+Lo que podemos notar es que el asignador asignar de forma secuencial los datos, dando una forma ordenada, el código del bloque `for` se ejecuta para cada elemento del asignador y todos los elementos son evaluados uno a uno siguiendo la secuencia.
+
+### Los operadores `is` e `is not` en bucles `for`
+Estos operadores se utilizan en operaciones lógicas, implican "is the same as", es decir, "si algo es igual a otra cosa, haz esto", es similar a la operación de comparación, pero es más fuerte y específica
+```python
+smallest = None
+print('Before')
+for value in [3, 41, 12, 9, 74, 15]:
+	if smallest is None:
+		smallest = value
+	elif value < smallest:
+		smallest = value
+	print(smallest, value)
+
+print('After', smallest)
+```
