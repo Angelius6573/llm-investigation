@@ -412,3 +412,320 @@ for value in [3, 41, 12, 9, 74, 15]:
 
 print('After', smallest)
 ```
+
+# `Strings` (Cadenas de texto)
+Los `strings` son secuencias de caracteres, los cuales están contenidos por `''` o `""`, para los `strings`, la operación `+` realiza una concatenación. Cuando en un `string` hay números, esta secuencia sigue siendo un `string`, si únicamente hay números, este puede ser convertido a un número usando las funciones `int()` o `float()` según las necesidades de cada usuario.
+```python
+str1 = "Hello"
+str2 = 'there'
+bob = str1 + str2
+print(bob)               # Hellothere
+str3 = '123'
+str4 = str3 + 1
+"""
+	Traceback (most recent call last): 
+		File "main.py", line 2, in <module> 
+			str2 = str1 + 1 
+				   ~~~~~^~~ 
+	TypeError: can only concatenate str (not "int") to str
+"""
+x = int(str3) + 1
+print(x)                 # 124
+```
+
+## Lectura y conversión de `strings`
+Python, al momento de recibir un `input`, trata a la información ingresada como un `string`, es tarea del programador formatear la información al formato deseado u operarlo como `string` si ese es el objetivo. Al recibir primordialmente `strings`, nos permite controlar y manejar situaciones que generan error por ingreso de datos incorrectos o inesperados. Si se utiliza el `raw_input` incluso los números serán tratados como `strings` en primera instancia. 
+```python
+name = input('Enter:')          # Enter:Chuck
+print(name)                     # Chuck
+apple = input('Enter:')         # Enter:100
+x = apple - 10
+"""
+Traceback (most recent call last):
+  File "main.py", line 2, in <module>
+    x = apple - 10
+        ~~~~~~^~~~
+TypeError: unsupported operand type(s) for -: 'str' and 'int'
+"""
+x = int(apple) - 10
+print(x)                        # 90
+```
+
+## Uso de los `strings` en estructuras complejas
+Si tienes un `string` de longitud `n`, puedes obtener cada carácter individual utilizando índices específicos dentro de corchetes, tratando al `string` como a un `array`. En Python, así como en muchos otros lenguajes, los arreglos empiezan a contar desde cero, por lo que, el elemento en la posición cero será el primera carácter del `string`. Como en cualquier `array`, el valor de los índices asociados a sus respectivas expresiones se puede calcular.
+```python
+"""
+b a n a n a
+0 1 2 3 4 5
+"""
+
+fruit = 'banana'
+letter = fruit[1]
+print(letter)               # a
+x = 3
+w = fruit[x - 1]            # w = fruit[3 - 1] -> fruit[2]
+print(w)                    # n
+```
+
+### Solicitud de un elemento fuera del tamaño del `string`
+Si solicitas una posición para un `string` cuyo valor sea mayor al del propio `string`, Python te marcará un error por desbordamiento.
+```python
+zot = 'abc'
+print(zot[5])
+"""
+Traceback (most recent call last):
+  File "main.py", line 2, in <module>
+    print(zot[5])
+          ~~~^^^
+IndexError: string index out of range
+"""
+```
+
+### Obtener la longitud de un `string`
+Python trae incorporada la `built-in function` `len()`, esta función nos provee un número entero que indica el tamaño del `string`.
+```python
+"""
+b a n a n a
+0 1 2 3 4 5
+"""
+fruit = 'banana'
+print(len(fruit))             # 6
+
+# Es importante remarcar que esta función da el valor absoluto
+# Si se quisiera obtener la posición del índice 6, nos daría
+# el error cubierto anteriormente, siempre usa el índice 'n - 1'
+# cómo máximo para evitar errores
+```
+
+### Bucles simples sobre `strings`
+Usando un bucle `while` y una iteración sobre una variable, además de la `built-in function` `len`, podemos construir un bucle bastante simple que recorra cada carácter de un `string` e imprima estos individualmente
+```python
+fruit = 'banana'
+index = 0
+while index < len(fruit):
+	letter = fruit[index]
+	print(index, letter)
+	index = index + 1
+	
+"""
+0 b
+1 a
+2 n
+3 a
+4 n
+5 a
+"""
+```
+
+Ahora bien, si usamos un bucle `for` podemos obtener una solución mucho más corta y elegante, pues la variable de iteración esta controlada enteramente por el bucle `for`.
+```python
+fruit = 'banana'
+for letter in fruit:
+	print(letter)
+	
+"""
+b
+a
+n
+a
+n
+a
+"""
+```
+
+Dados estos principios, podemos utilizar variables acumuladores para contar apariciones de caracteres mientras usamos un bucle
+```python
+fruit = 'banana'
+count = 0
+for letter in fruit:
+	if letter == 'a':
+		count = count + 1
+print(count)                         # 3
+```
+
+## Segmentación de `strings`
+El concepto de segmentación implica tomar un `string` y "partirlo" a partir de un índice inicial hasta un índice final utilizando un `colon operator (:)`. El primer número indica el punto de partida y el segundo indica la posición menos uno donde termina (La posición del segundo número no va incluida). Curiosamente, el segundo número no esta limitado por el tamaño del `string`, pues el recorrido siempre se detendrá en el último carácter del `string`.
+```python
+# M o n t y   P y t h o  n
+# 0 1 2 3 4 5 6 7 8 9 10 11
+
+text = 'Monty Python'
+print(text[0:4])           # Mont
+print(text[6:7])           # P
+print(text[6:20])          # Python
+```
+
+La idea de la segmentación puede ser extrapolada para una manipulación más precisa de los arreglos, dentro de los corchetes podemos omitir uno de los dos números o ambos para obtener resultados distintos:
+- Izquierda pero no derecha: Empieza a operar desde la posición dada en la izquierda hasta el final del `string`.
+- Derecha pero no izquierda: Empieza desde el primer carácter y llega hasta el carácter de una posición anterior al límite dado por el índice de la derecha.
+- Sin números: Este es el comportamiento habitual del `string`, comienza desde el primer carácter y termina en el último.
+```python
+text = 'Monty Python'
+print(text[8:])             # thon
+print(text[:2])             # Mo
+print(text[:])              # Monty Python
+```
+
+## Concatenación de `strings`
+Cuando aparece el operador `+` siendo aplicado a `strings`nos estamos refiriendo a la concatenación. La concatenación no es más que unir dos o más `strings` en uno solo.
+```python
+a = 'Hello'
+b = a + 'There'
+print(b)                 # HelloThere
+
+c = a + ' ' + 'There'
+print(c)                 # Hello There
+```
+
+## Usando la palabra reservada `in` en operaciones lógicas
+La palabra reservada `in` puede ser utilizada para identificar si un `string` esta contenido dentro de otro `string`. Como vimos antes, la expresión `in` provee de un resultado lógico de decisión binaria (`True`/`False`), por lo que, puede ser utilizado en declaraciones `if`.
+```python
+fruit = 'banana'
+'n' in fruit                 # True
+'m' in fruit                 # False
+'nan' in fruit               # True
+
+if 'a' in fruit:
+	print('Found it!')       # Found it!
+```
+
+## Comparación de `strings`
+En Python se pueden comparar `strings`, tal vez puedas decir que el resultado variará en función de los caracteres de tu computadora y los que usa Python, pero en general, a nivel lexicográfico en ambos casos funcionará, incluyendo los casos de reconocimiento de mayúsculas y minúsculas o el uso de las funciones `max()` o `min()`. En general, podemos decir que las mayúsculas tienen mayor "peso" que las minúsculas y el orden de las letras que puede ser en orden alfabético siendo de mayor a menor "peso", si intentáramos tratarlos como números.
+```python
+if word == 'banana':
+	print('All right, bananas.')
+	
+if word < 'banana':
+	print('Your word:' + word + ', comes before banana.')
+elif word > 'banana':
+	print('Your word:' + word + ', comes after banana.')
+else:
+	print('All right, bananas.')
+```
+
+## Librería para `strings`
+Python tiene un número de funciones para `strings` en su librería para `strings`, estas funciones, de hecho, ya están incorporadas en cada `string`, para invocarlas debemos utilizar el concepto de `clases` y `métodos` que veremos en una lección futura, pero en resumen y básicamente, podemos extender la funcionalidad de los `strings` sin tocar el `string` original retornando un nuevo `string`.
+```python
+greet = 'Hello Bob'
+zap = greet.lower()
+print(zap)                    # hello bob
+print(greet)                  # Hello Bob
+print('Hi There'.lower())     # hi there
+```
+
+## Todos los métodos asociados a los `strings`
+ Usando la `built-in function dir()` podemos identificar rápidamente que métodos están dedicados a cada tipo de dato.
+ ```python
+c_texto = 'hello'
+entero = 12
+p_flotante = 2.4
+
+print(dir(c_texto))
+"""
+['__add__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getnewargs__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mod__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__rmod__', '__rmul__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'capitalize', 'casefold', 'center', 'count', 'encode', 'endswith', 'expandtabs', 'find', 'format', 'format_map', 'index', 'isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'removeprefix', 'removesuffix', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
+"""
+print(dir(entero))
+"""
+['__abs__', '__add__', '__and__', '__bool__', '__ceil__', '__class__', '__delattr__', '__dir__', '__divmod__', '__doc__', '__eq__', '__float__', '__floor__', '__floordiv__', '__format__', '__ge__', '__getattribute__', '__getnewargs__', '__getstate__', '__gt__', '__hash__', '__index__', '__init__', '__init_subclass__', '__int__', '__invert__', '__le__', '__lshift__', '__lt__', '__mod__', '__mul__', '__ne__', '__neg__', '__new__', '__or__', '__pos__', '__pow__', '__radd__', '__rand__', '__rdivmod__', '__reduce__', '__reduce_ex__', '__repr__', '__rfloordiv__', '__rlshift__', '__rmod__', '__rmul__', '__ror__', '__round__', '__rpow__', '__rrshift__', '__rshift__', '__rsub__', '__rtruediv__', '__rxor__', '__setattr__', '__sizeof__', '__str__', '__sub__', '__subclasshook__', '__truediv__', '__trunc__', '__xor__', 'as_integer_ratio', 'bit_count', 'bit_length', 'conjugate', 'denominator', 'from_bytes', 'imag', 'is_integer', 'numerator', 'real', 'to_bytes']
+"""
+print(dir(p_flotante))
+"""
+['__abs__', '__add__', '__bool__', '__ceil__', '__class__', '__delattr__', '__dir__', '__divmod__', '__doc__', '__eq__', '__float__', '__floor__', '__floordiv__', '__format__', '__ge__', '__getattribute__', '__getformat__', '__getnewargs__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__int__', '__le__', '__lt__', '__mod__', '__mul__', '__ne__', '__neg__', '__new__', '__pos__', '__pow__', '__radd__', '__rdivmod__', '__reduce__', '__reduce_ex__', '__repr__', '__rfloordiv__', '__rmod__', '__rmul__', '__round__', '__rpow__', '__rsub__', '__rtruediv__', '__setattr__', '__sizeof__', '__str__', '__sub__', '__subclasshook__', '__truediv__', '__trunc__', 'as_integer_ratio', 'conjugate', 'fromhex', 'hex', 'imag', 'is_integer', 'real']
+Shell command
+"""
+ ```
+
+Python dispone de muchísima documentación, prácticamente cada una de las funciones mostradas tiene un porque y formas de uso explicados.
+
+#### Función `find()` para buscar en un `string`
+Normalmente usamos `find` para buscar un `sub-string` dentro de otro `string`. Lo que hace `find` es buscar la primera coincidencia, en caso de no encontrar una devuelve `-1`.
+```python
+# b a n a n a
+# 0 1 2 3 4 5
+
+fruit = 'banana'
+pos = fruit.find('na')
+print(pos)                     # 2
+
+aa = fruit.find('z')
+print(aa)                      # -1
+```
+
+#### Pasando todo a mayúsculas o minúsculas
+Para lograr esto sin afectar el `string` original se usan las funciones `built-in` "`upper()`" y "`lower()`"
+```python
+greet = 'Hello Bob'
+
+nnn = greet.upper()            # HELLO BOB
+print(nnn)
+
+www = greet.lower()            # hello bob
+print(www)
+
+print(greet)                   # Hello Bob
+```
+
+#### Buscar y reemplazar en un `string`
+La función `replace()`es muy útil, nos permite identificar todas las instancias presentes de un `sub-string` dentro de un `string` y reemplazar ese `sub-string` por uno distinto.
+```python
+greet = 'Hello Bob'
+nstr = greet.replace('Bob', 'Alice')
+print(nstr)                                     # Hello Alice
+nstr = greet.replace('o', 'X')
+print(nstr)                                     # HellX BXb
+```
+
+#### Retirar espacios en blanco no necesarios
+A veces, escribimos un espacio en blanco y generalmente pensamos que no pasa nada, pero si nuestro programa es sensible a cada carácter, puede ser problemático que se nos cuelen espacios en blanco de más, así que, podemos usar una de las 3 siguientes funciones según la situación:
+- `lstrip()`: Retira todos los espacios en blanco a la izquierda del primer carácter distinto al espacio en blanco
+- `rstrip()`: Retira todos los espacios en blanco a la derecha del último carácter distinto al espacio en blanco
+- `strip()`: Retira todos los espacios en blanco a la izquierda y a la derecha de los primeros y últimos caracteres distintos de espacios en blanco
+```python
+greet = '   Hello Bob      '
+greet.lstrip()                    # 'Hello Bob      '
+greet.rstrip()                    # '   Hello Bob'
+greet.strip()                     # 'Hello Bob'
+```
+
+#### Prefijos
+Le podemos preguntar a Python si un `string` comienza con un `substring` específico, lo cual nos devolverá un `booleano` (`True`/`False`).
+```python
+line = 'Please have a nice day'
+line.startswith('Please')           # True
+line.startswith('p')                # False
+```
+
+### Lectura y extracción de datos
+Con las operaciones sobre `strings` que hemos analizado, si se le pidiera extraer el dominio de una dirección de correo electrónico que esta en el encabezado de un correo electrónico, ¿Cómo lo haría?
+Dado "From stephen.marquard@uct.ac.za Sat Jan 5 09:14:16 2008" obtenga "uct.ac.za"
+```python
+data = "From stephen.marquard@uct.ac.za Sat Jan 5 09:14:16 2008"
+fpos = data.find("@")            # Se encuentra el índice previo a la primera parte del dominio
+spos = data.find(" ", fpos)      # Desde el índice del comienzo del dominio menos uno busca un espacio en blanco, obteniendo el índice máximo al que llega el dominio
+
+host = data[fpos + 1 : spos]     # Aquí, tomando los dos ínidces previos, se hace una concatenación por izquierda y derecha
+print(host)                             # uct.ac.za 
+```
+
+## Formato de los `strings`
+A partir de Python 3.5.1, todos los `strings` son `unicode`
+
+Para notar la diferencia, hay que ver como se veía en Python 2.7.10
+```python
+x = '你好'
+type(x)               # <type 'str'>
+
+x = u'你好'
+type(x)               # <type 'unicode'>
+```
+
+Como funciona actualmente:
+```python
+x = '你好'
+type(x)               # <type 'str'>
+
+x = u'你好'
+type(x)               # <class 'str'>
+```
+
+# Archivos
