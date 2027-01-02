@@ -703,7 +703,7 @@ data = "From stephen.marquard@uct.ac.za Sat Jan 5 09:14:16 2008"
 fpos = data.find("@")            # Se encuentra el índice previo a la primera parte del dominio
 spos = data.find(" ", fpos)      # Desde el índice del comienzo del dominio menos uno busca un espacio en blanco, obteniendo el índice máximo al que llega el dominio
 
-host = data[fpos + 1 : spos]     # Aquí, tomando los dos ínidces previos, se hace una concatenación por izquierda y derecha
+host = data[fpos + 1 : spos]     # Aquí, tomando los dos índices previos, se hace una concatenación por izquierda y derecha
 print(host)                             # uct.ac.za 
 ```
 
@@ -729,3 +729,213 @@ type(x)               # <class 'str'>
 ```
 
 # Archivos
+## Lectura de archivos
+Un archivo se puede definir como un conjunto de líneas de texto y saltos de línea.
+
+En Python, antes de leer el contenido de un archivo necesitamos abrirlo, para eso necesitamos saber donde esta alojado y para que lo vamos a usar.
+
+Para abrir el archivo se puede usar la `built-in function 'open()'`, esta función retorna un `file handle`, la cual es una variable que puede utilizarse para hacer operaciones sobre archivos. Es similar al '`Archivo -> Abrir`' de los editores de texto como `Word` o `LibreOffice`.
+
+### Usar `open()`
+La función `open` recibe dos parámetros, el nombre (ruta) del archivo y el modo de apertura, esta retorna un gestor ('`handle`') que permite manipular al archivo. El nombre del archivo es un `string`. El modo de apertura es opcional, pero puedes incluir '`r`' si deseas leer el archivo y '`w`' si deseas escribir en él.
+```python
+handle = open('input.txt', 'r')
+```
+
+### ¿Qué es un `handle`?
+El `handle` puede ser tomada como una interfaz entre el archivo y el programa, el `handle` no es el archivo en sí, pero permite conectar ambas cosas manteniendo un nivel de información mínimo, además de darle el formato necesario al texto leído para ser operado correctamente, normalmente se utiliza el formato `UTF-8`.
+```python
+fhand = open('input.txt', 'r')
+print(fhand)
+# <_io.TextIOWrapper name='input.txt' mode='r' enconding='UTF-8'>
+```
+
+### ¿Qué ocurre cuando el archivo solicitado, no existe?
+Un error, ¿Qué esperabas?
+```python
+fhand = open('stuff.txt')
+print(fhand)
+"""
+Traceback (most recent call last):
+  File "main.py", line 1, in <module>
+    fhand = open('stuff.txt')
+            ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 44] No such file or directory: 'stuff.txt'
+"""
+```
+
+## El carácter de nueva línea `\n`
+Cuando finalizamos un línea y hacemos el comúnmente llamado `"Enter"`, lo que estamos haciendo en realidad es colocar un salto de línea que se representa, aunque no puedas verlo con una barra invertida y una n (`\n`), esa es la forma de representarlo en un `string`, y aunque pueda parecerlo, el carácter de nueva línea es un solo carácter, no dos.
+```python
+stuff = 'Hello\nWorld!'
+stuff                             # Hello\nWorld!
+print(stuff)
+# Hello
+# World!
+stuff = 'X\nY'
+print(stuff)
+# X
+# Y
+len(stuff)                        # 3
+```
+
+#### Procesamiento de archivos
+Aunque puedas ver el siguiente texto totalmente bien al final:
+> Estimado estudiante
+> 
+> ¡Es agradable para mi saludarle!
+> Espero que tenga un buen aprendizaje
+> 
+> Nos vemos pronto
+
+En realidad, hay un carácter que esta presente al final de todas las líneas, el `\n`:
+> Estimado estudiante\n
+> \n
+> ¡Es agradable para mi saludarle!\n
+> Espero que tenga un buen aprendizaje\n
+> \n
+> Nos vemos pronto\n
+
+Es importante tomar en consideración este carácter si estamos haciendo un lector ultra preciso de archivos.
+
+## Del `handle` a una secuencia
+El archivo abierto en Python puede ser tratado como una secuencia de `strings` donde cada línea del archivo es un `string` de la secuencia. Podemos usar un bucle `for` para iterar sobre esa secuencia.
+```python
+xfile = open('input.txt')
+for cheese in xfile:
+	print(cheese)
+	# Donde 'cheese' es cada línea secuencial del archivo
+```
+
+### Contar líneas en un archivo
+Supongamos que abres un archivo en modo de solo lectura, esto implica literalmente que no puedes modificar el contenido del archivo, pero si puedes usar la información presente en este, por lo que, podemos usar un bucle `for` para leer línea a línea y contarlas.
+```python
+fhand = open('input.txt')
+count = 0
+for line in fhand:
+	count = count + 1
+print('Line Count:', count)
+```
+```bash
+>> python open.py
+Line Count: 11234
+```
+
+## Del `handle` a un solo `string`
+Cuando leemos el archivo en Python, podemos leerlo todo "de golpe" usando la función `read()`, esta función toma todas las líneas del archivo y las agrupa en un solo `string` sobre el cual se le pueden realizar las operaciones de `string` que ya abarcamos.
+```python
+fhand = open('input.txt')
+inp = fhand.read()
+print(len(inp))                     # 94626
+print(len(inp[:20]))                # From stephen.marquar
+```
+
+### Buscar una secuencia dentro de un archivo
+Para esto podemos usar un condicional `if` dentro de un bucle `for` en el que se imprima algo solo si las líneas contienen un criterio concreto.
+```python
+fhand = open('input.txt')
+for line in fhand:
+	if line.startswith('From:'):
+		print(line)
+```
+Si te mantienes atento quizá hayas notado el problema con el código anterior...
+```bash
+>> python open.py
+From: stephen.marquard@uct.ac.za
+
+From: louis@media.berkeley.edu
+
+From: zqian@uct.ac.za.edu
+
+From: rjlowe@iupui.edu
+```
+Como mencionamos antes, en los archivos, aunque no los veamos, existe el carácter `newline`, por lo que, al leer un línea e imprimirla, la computadora imprime un primer salto de línea, además, al finalizar el proceso de `print` también se agrega un nuevo salto de línea, por lo que, se genera ese efecto de interlineado.
+
+Para solucionar este problema, podemos utilizar la función `rstrip()` de la librería de `string`, que recordemos que es la función que quita los espacios en blanco del extremo derecho, pues, el salto de línea se considera como un espacio en blanco. 
+```python
+fhand = open('input.txt')
+for line in fhand:
+	line = line.rstrip()
+	if line.startswith('From:'):
+		print(line)
+```
+```bash
+>> python open.py
+From: stephen.marquard@uct.ac.za
+From: louis@media.berkeley.edu
+From: zqian@uct.ac.za.edu
+From: rjlowe@iupui.edu
+```
+
+### Reforzar la condición de búsqueda 
+Podemos usar `continue` para volver al comienzo del bucle en caso de no hallar la condición de salida.
+```python
+fhand = open('input.txt')
+for line in fhand:
+	line = line.rstrip()
+	if not line.startswith('From:'):
+		continue
+	print(line)
+```
+
+### Usar el `in` para seleccionar líneas específicas
+Podemos buscar `strings` específicos usando `in` sobre una línea con criterios de selección.
+```python
+fhand = open('input.txt')
+for line in fhand:
+	line = line.rstrip()
+	if not '@uct.ac.za' in line:
+		continue
+	print(line)
+```
+Con esto pasamos de un análisis para una sola palabra y pasamos a una secuencia mucho más especifica:
+```bash
+From: stephen.marquard@uct.ac.za
+From: zqian@uct.ac.za.edu
+```
+
+## Solicitar el nombre del archivo directamente al usuario
+Utilizando la función `input`, podemos asignar a una variable de tipo `string` el nombre (o ruta) de un archivo el cual queremos leer, tratando a esta variable como el parámetro de la función `open` asignada a un `handle`
+```python
+fname = input('Enter the file name: ')
+fhand = open(fname)
+count = 0
+for line in fhand:
+	if line.startswith('Subject:'):
+		count = count + 1
+print('There were', count, 'subject lines in', fname)
+```
+```bash
+>> python op_in.py
+Enter the file name: input.txt
+There were 1797 subject lines in input.txt
+>> python op_in.py
+Enter the file name: input-short.txt
+There were 27 subject lines in input-short.txt
+```
+
+## ¿Qué ocurre si se carga un nombre de archivo incorrecto?
+Pues evidentemente un error, pero concretamente puede surgir desde 2 ramas, la primera, es intentar cargar un archivo que no existe y la segunda es colocar mal el nombre, para evitar que el programa se cuelgue o devuelva un `Traceback` podemos recurrir a la estructura `try-except`, normalmente le volveríamos a solicitar al usuario que ingrese el archivo, pero en este caso le anunciaremos que el nombre del archivo esta mal y cerraremos el programa con la función `quit()` que sirve precisamente para terminar el programa ordenadamente sin errores.
+```python
+fname = input('Enter the file name: ')
+try:
+	hand = open(fname)
+except:
+	print('File cannot be opened:', fname)
+	quit()
+	
+count = 0
+for line in fhand:
+	if line.startswith('Subject:'):
+		count = count + 1
+print('There were', count, 'subject lines in', fname)
+```
+```bash
+>> python inp_try_exc.py
+Enter the file name: input.txt
+There were 1797 subject lines in input.txt
+>> python inp_try_exc.py
+Enter the file name: badam_boom.txt
+File cannot be opened: badam_boom.txt
+```
+
